@@ -1,0 +1,20 @@
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 700px;     
+  margin: 0 auto;       
+  padding: 1rem;         
+}
+
+canvas {
+  width: 100% !important; 
+  height: auto !important; 
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .chart-wrapper {
+    max-width: 100%;      
+    padding: 0.5rem;
+  }
+}
