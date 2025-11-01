@@ -1,32 +1,85 @@
-<div class="container mt-4 emissions-container">
+<div class="container-fluid mt-4 emissions-container">
   <h2 class="text-center mb-4">Greenhouse Gas Emissions</h2>
 
- 
-  <div class="card p-3 mb-3">
-    <div class="row g-2">
-      <div class="col-md-3">
-        <input type="text" class="form-control" placeholder="Country" [(ngModel)]="filters.country" />
+  <!-- Filtros + Gráfico -->
+  <div class="row justify-content-center align-items-stretch gx-4">
+    <!-- Bloque de filtros -->
+    <div class="col-lg-4 col-md-5 mb-4 mb-md-0">
+      <div class="card p-4 shadow-sm h-100">
+        <h5 class="mb-3 text-primary fw-semibold">Filters</h5>
+
+        <div class="row g-3">
+          <!-- Country -->
+          <div class="col-12">
+            <label class="form-label">Country</label>
+            <select class="form-select" [(ngModel)]="filters.country">
+              <option value="">All</option>
+              <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+            </select>
+          </div>
+
+          <!-- Emission Type -->
+          <div class="col-12">
+            <label class="form-label">Emission Type</label>
+            <select class="form-select" [(ngModel)]="filters.emission_type">
+              <option value="">All</option>
+              <option *ngFor="let e of emissionTypes" [value]="e">{{ e }}</option>
+            </select>
+          </div>
+
+          <!-- Year -->
+          <div class="col-12">
+            <label class="form-label">Year</label>
+            <input
+              type="number"
+              class="form-control"
+              placeholder="Enter Year  (Example 2025)"
+              [(ngModel)]="filters.year"
+              />
+          </div>
+
+          <!-- Activity -->
+          <div class="col-12">
+            <label class="form-label">Activity</label>
+            <select class="form-select" [(ngModel)]="filters.activity">
+              <option value="">All</option>
+              <option *ngFor="let a of activities" [value]="a">{{ a }}</option>
+            </select>
+          </div>
+
+          <!-- Botones -->
+          <div class="col-12 text-end mt-3">
+            <button class="btn btn-primary me-2 px-3" (click)="applyFilters()">Apply</button>
+            <button class="btn btn-outline-secondary px-3" (click)="clearFilters()">Reset</button>
+          </div>
+        </div>
       </div>
-      <div class="col-md-3">
-        <input type="text" class="form-control" placeholder="Emission Type" [(ngModel)]="filters.emission_type" />
+    </div>
+
+    <!-- Bloque de gráfico -->
+    <div class="col-lg-8 col-md-7">
+      <div
+        *ngIf="!loading && emissions.length > 0"
+        class="card p-4 shadow-sm h-100 text-center"
+      >
+        <h5 class="mb-3 text-primary fw-semibold">Emissions Graph</h5>
+        <div class="chart-container">
+          <app-emission-chart [emissions]="emissions"></app-emission-chart>
+        </div>
       </div>
-      <div class="col-md-2">
-        <input type="number" class="form-control" placeholder="Year" [(ngModel)]="filters.year" />
-      </div>
-      <div class="col-md-3">
-        <input type="text" class="form-control" placeholder="Activity" [(ngModel)]="filters.activity" />
-      </div>
-      <div class="col-md-1 text-center">
-        <button class="btn btn-primary w-100" (click)="applyFilters()">
-          🔍
-        </button>
+      <div *ngIf="loading" class="text-center text-primary mt-5">
+        <div class="spinner-border" role="status"></div>
+        <p class="mt-2">Loading emissions...</p>
       </div>
     </div>
   </div>
 
-  
-  <div *ngIf="!loading && emissions.length > 0" class="table-responsive">
-    <table class="table table-striped table-sm text-center align-middle">
+  <!-- Tabla -->
+  <div
+    *ngIf="!loading && emissions.length > 0"
+    class="table-responsive mt-4"
+  >
+    <table class="table table-striped table-sm text-center align-middle shadow-sm">
       <thead class="table-light">
         <tr>
           <th>Year</th>
@@ -48,24 +101,11 @@
     </table>
   </div>
 
-  
-  <div *ngIf="loading" class="text-center mt-3 text-primary">
-    <div class="spinner-border" role="status"></div>
-    <p class="mt-2">Loading emissions...</p>
-  </div>
-
-  <div *ngIf="!loading && emissions.length === 0" class="text-center text-muted mt-3">
+  <!-- Mensaje si no hay datos -->
+  <div
+    *ngIf="!loading && emissions.length === 0"
+    class="text-center text-muted mt-4"
+  >
     No emissions found.
   </div>
-
-  
-<div *ngIf="!loading && emissions.length > 0" class="mt-4 text-center">
-  <h5 class="mb-2">Emissions Chart</h5>
-  <div class="chart-container">
-    <div class="chart-wrapper">
-      <app-emission-chart [emissions]="emissions"></app-emission-chart>
-    </div>
-  </div>
-</div>
-
 </div>

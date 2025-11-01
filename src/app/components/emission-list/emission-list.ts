@@ -22,6 +22,12 @@ export class EmissionListComponent implements OnInit {
   loading = false;
   errorMessage = '';
 
+ 
+  countries: string[] = [];
+  emissionTypes: string[] = [];
+  years: number[] = [];
+  activities: string[] = [];
+
   constructor(private emissionService: EmissionService) {}
 
   ngOnInit() {
@@ -40,6 +46,7 @@ export class EmissionListComponent implements OnInit {
     this.emissionService.getEmissions(filtersToSend).subscribe({
       next: (data) => {
         this.emissions = data;
+        this.extractFilterOptions();
         this.loading = false;
       },
       error: (err) => {
@@ -47,6 +54,26 @@ export class EmissionListComponent implements OnInit {
         this.loading = false;
       }
     });
+  }
+
+  
+  extractFilterOptions() {
+    const countriesSet = new Set<string>();
+    const emissionTypesSet = new Set<string>();
+    const yearsSet = new Set<number>();
+    const activitiesSet = new Set<string>();
+
+    this.emissions.forEach((e) => {
+      if (e.country?.country_name) countriesSet.add(e.country.country_name);
+      if (e.emission_type?.emission_code) emissionTypesSet.add(e.emission_type.emission_code);
+      if (e.year) yearsSet.add(e.year);
+      if (e.activity) activitiesSet.add(e.activity);
+    });
+
+    this.countries = Array.from(countriesSet).sort();
+    this.emissionTypes = Array.from(emissionTypesSet).sort();
+    this.years = Array.from(yearsSet).sort((a, b) => a - b);
+    this.activities = Array.from(activitiesSet).sort();
   }
 
   applyFilters() {

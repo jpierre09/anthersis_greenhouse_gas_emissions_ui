@@ -1,1 +1,29 @@
 @import "bootstrap/dist/css/bootstrap.min.css";
+
+.btn-primary {
+  background-color: #F15A5B !important;  
+  border-color: #F15A5B !important;
+  color: #fff !important;
+  font-weight: 500;
+  border-radius: 0.4rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover,
+.btn-primary:focus,
+.btn-primary:active {
+  background-color: #e14b4c !important; 
+  border-color: #e14b4c !important;
+  color: #fff !important;
+}
+
+.btn-outline-secondary:hover {
+  color: #F15A5B !important;
+  border-color: #F15A5B !important;
+}
+
+.text-primary,
+h5.text-primary,
+h5.fw-semibold.text-primary {
+  color: #F15A5B !important;
+}

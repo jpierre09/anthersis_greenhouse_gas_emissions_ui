@@ -40,8 +40,8 @@ export class EmissionChartComponent implements OnChanges {
           {
             label: 'Emissions',
             data: values,
-            borderColor: '#007bff',
-            backgroundColor: 'rgba(0,123,255,0.2)',
+            borderColor: 'rgba(241, 90, 91, 1)',
+            backgroundColor: 'rgba(241, 90, 91, 0.2)', 
             fill: true,
             tension: 0.3,
           },
